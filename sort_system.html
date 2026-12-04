@@ -1323,6 +1323,8 @@ async function parsePlanCSV(text,onProg){
   return plans;
 }
 function mapProductToKey(p){
+  // v3.17：乙醇汽油前置识别（日报实际品名「92号 车用乙醇汽油(E10)(ⅥB)」含子串「92号」，必须先判乙醇再判92#，否则整行按普通92#核算，南宁等无乙醇库会被误判为最优出库点）
+  if(p.indexOf('乙醇')>=0||p.indexOf('E10')>=0)return 'E92';
   const m={'0号柴油':'0','0#柴油':'0','10号柴油':'0','-10号柴油':'0','92号':'92','92#':'92','95号':'95','95#':'95','98号':'98','98#':'98','0号':'0','92号汽油':'92','95号汽油':'95','98号汽油':'98'};
   for(const[k,v]of Object.entries(m)){if(p.includes(k))return v;}return null;
 }
